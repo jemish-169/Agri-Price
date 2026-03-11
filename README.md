@@ -9,6 +9,7 @@
 - **Crop**: Selecting a crop shows markets with min/max prices of last sold in each market.
 - **Market**: Selecting a market displays all sold crops with min/max prices of last updated date.
 - **Date filtering**: Users can view data of past 100 days in both crop and market sections.
+- **Price trend graph**: Users can visualize min and max price trends for a selected crop in a selected market using graphs for the last 7, 30, 60, and 100 days.
 - **Settings**: Users can reselect their preferences and switch the app theme.
 
 ### Backend & Database
