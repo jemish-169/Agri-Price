@@ -1,48 +1,50 @@
-# Agri-price
+# Agri Price
 
-## Features
+Compare crop prices across Gujarat’s market yards. Pick a crop to see where it sold and at what price, or open a market to see the day’s low and high prices for each crop.
 
-### Android App
+[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Get_the_app-202124?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.elite.agriprice)
 
-- **Offline-first architecture**: Reduces network calls by caching market and crop data locally using Room database.
-- **Home**: Shows recently sold prices for selected markets and crops.
-- **Crop**: Selecting a crop shows markets with min/max prices of last sold in each market.
-- **Market**: Selecting a market displays all sold crops with min/max prices of last updated date.
-- **Date filtering**: Users can view data of past 100 days in both crop and market sections.
-- **Price trend graph**: Users can visualize min and max price trends for a selected crop in a selected market using graphs for the last 7, 30, 60, and 100 days.
-- **Settings**: Users can reselect their preferences and switch the app theme.
+## Finding a market
 
-### Backend & Database
+Allow location access during setup to see nearby yards and their distances. You can also choose markets from the full list if you prefer to keep location access off. Home shows the latest reported prices for the crops and markets you follow.
 
-- **Data pipeline**: A Python script periodically collects crop pricing data from public sources, processes it, and pushes it to Supabase.
-- **Centralized storage**: Supabase acts as the single source of truth for all crop names, market names, and price entries.
-- **Data handling**: Only the latest 100 days of data are retained, and unused crop or market records are automatically removed.
+## Price history
 
-## Technology Stack
+- Choose a date from the past 100 days to check prices for a crop or market.
+- Open a crop at a particular yard to compare its minimum and maximum prices over 7, 30, 60 or 100 days.
+- Revisit previously loaded prices offline. Check the sale date to see how recent a price is.
 
-- **Android-App**:
-  - **Android (Kotlin)** – Native Android development using Jetpack Compose  
-  - **Jetpack Compose** – Declarative UI toolkit for clean, efficient layouts  
-  - **Coroutines** – Managing background tasks smoothly  
-  - **Koin** – Lightweight Dependency injection  
-  - **MVVM + Clean Architecture** – Ensures a scalable, maintainable, and test-friendly codebase  
-  - **Material Design** – Follows Google’s UI/UX guidelines for intuitive design  
-  - **Animations** – Enhances user experience with meaningful transitions and effects
-  - **Room Database** – For offline first approach and serving cached data on failure
-  - **Navigation-3** – Navigation between modules with Back-stack ownership
-  - **Jetpack-DataStore** – Flow based user preference saving
+## Where the prices come from
 
-- **Backend**:
-  - **Python** – Getting data from public data-sources and updating database
+A Python job collects published market prices and writes them to Supabase. The database keeps the latest 100 days of records. The Android app saves recent results in Room so they remain available between updates.
 
-- **Database & Cloud**:
-  - **Supabase** – Backend-as-a-service for Database, Single source of truth  
+```mermaid
+flowchart LR
+    A[Market reports] --> B[Python import] --> C[Supabase]
+    C --> D[Price repository]
+    D <--> E[Room cache]
+    D --> F[ViewModel] --> G[Market and crop screens]
+```
+
+## Android development
+
+The app uses Kotlin, Jetpack Compose and Navigation 3. ViewModels manage screen state, Koin supplies dependencies and DataStore saves preferences. AdMob serves native ads with a banner fallback.
+
+## Testing and performance
+
+Tests cover market selection, price formatting and database upgrades. Jetpack Macrobenchmark measures startup, scrolling on Home and opening a detail screen.
+
+| Area | Tools |
+| --- | --- |
+| Screen tests | Roborazzi captures screenshots on Robolectric for visual comparisons. |
+| Test coverage | Kover reports which code the tests exercise. |
+| Startup and scrolling | Baseline Profiles precompile frequently used code. JankStats flags slow frames in debug builds. |
+| Debugging | LeakCanary detects memory leaks. Chucker also lets developers inspect network requests in debug builds. |
+| Production monitoring | Firebase Crashlytics records crashes and handled errors. Firebase Performance Monitoring measures startup and network request times. |
 
 ## Screenshots
 
-
-<table>
-  <tr>
+<table><tr>
     <td align="center"><img src="assets/play-store/screenshot_01.webp" width="250" alt="Agri Price Google Play screenshot 1"/></td>
     <td align="center"><img src="assets/play-store/screenshot_02.webp" width="250" alt="Agri Price Google Play screenshot 2"/></td>
     <td align="center"><img src="assets/play-store/screenshot_03.webp" width="250" alt="Agri Price Google Play screenshot 3"/></td>
