@@ -1,6 +1,10 @@
 # Agri Price
 
-Compare crop prices across Gujarat’s market yards. Pick a crop to see where it sold and at what price, or open a market to see the day’s low and high prices for each crop.
+<p align="center">
+  <img src="assets/play-store/feature_graphic.webp" width="760" alt="Bajar Bhav: prices from more than 190 Gujarat market yards"/>
+</p>
+
+Compare daily prices for more than 270 crops across 190+ market yards in Gujarat. Pick a crop to see where it sold and at what price, or open a market to see the day’s low and high prices for each crop.
 
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-Get_the_app-202124?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.elite.agriprice)
 
@@ -12,7 +16,14 @@ Allow location access during setup to see nearby yards and their distances. You 
 
 - Choose a date from the past 100 days to check prices for a crop or market.
 - Open a crop at a particular yard to compare its minimum and maximum prices over 7, 30, 60 or 100 days.
+- See whether today’s price is above or below the average for that period.
 - Revisit previously loaded prices offline. Check the sale date to see how recent a price is.
+
+## Selling and sharing
+
+- Enter a quantity in man (20 kg), quintal or kilo to see roughly what it is worth at a yard’s price.
+- Send a price list or a calculation to WhatsApp or another app.
+- Choose Gujarati or English digits, a text size, and light or dark mode.
 
 ## Where the prices come from
 
@@ -28,7 +39,7 @@ flowchart LR
 
 ## Android development
 
-The app uses Kotlin, Jetpack Compose and Navigation 3. ViewModels manage screen state, Koin supplies dependencies and DataStore saves preferences. AdMob serves native ads with a banner fallback.
+The app uses Kotlin, Jetpack Compose and Navigation 3. ViewModels manage screen state, Koin supplies dependencies and DataStore saves preferences. AdMob serves compact native image and video ads with a banner fallback.
 
 ## Testing and performance
 
@@ -44,15 +55,17 @@ Tests cover market selection, price formatting and database upgrades. Jetpack Ma
 
 ## Screenshots
 
-<table><tr>
-    <td align="center"><img src="assets/play-store/screenshot_01.webp" width="250" alt="Agri Price Google Play screenshot 1"/></td>
-    <td align="center"><img src="assets/play-store/screenshot_02.webp" width="250" alt="Agri Price Google Play screenshot 2"/></td>
-    <td align="center"><img src="assets/play-store/screenshot_03.webp" width="250" alt="Agri Price Google Play screenshot 3"/></td>
-    <td align="center"><img src="assets/play-store/screenshot_04.webp" width="250" alt="Agri Price Google Play screenshot 4"/></td>
+The screenshots use English digits. The app itself is in Gujarati.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/play-store/screenshot_01.webp" width="250" alt="Today's highest price from Gujarat's market yards"/></td>
+    <td align="center"><img src="assets/play-store/screenshot_02.webp" width="250" alt="Nearest yards first, with the distance to each one"/></td>
+    <td align="center"><img src="assets/play-store/screenshot_03.webp" width="250" alt="Every yard that sold a crop, with the best price on top"/></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/play-store/screenshot_05.webp" width="250" alt="Agri Price Google Play screenshot 5"/></td>
-    <td align="center"><img src="assets/play-store/screenshot_06.webp" width="250" alt="Agri Price Google Play screenshot 6"/></td>
-    <td align="center"><img src="assets/play-store/screenshot_07.webp" width="250" alt="Agri Price Google Play screenshot 7"/></td>
+    <td align="center"><img src="assets/play-store/screenshot_04.webp" width="250" alt="A 30-day price graph that says whether today's price is good"/></td>
+    <td align="center"><img src="assets/play-store/screenshot_05.webp" width="250" alt="A calculator for the value of a crop"/></td>
+    <td align="center"><img src="assets/play-store/screenshot_06.webp" width="250" alt="A price list with a button to send it on WhatsApp"/></td>
   </tr>
 </table>
